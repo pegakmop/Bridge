@@ -57,7 +57,10 @@ func staticApplist() -> String {
         return iOS17Applist
     } else if doubleSystemVersion() < 26.0 {
         return iOS18Applist
+    } else if doubleSystemVersion() < 27.0 {
+        return iOS26Applist
     } else {
+        // iOS 27+: no dedicated list yet. Falls back to the iOS 26 list; regenerate via the shortcut helper.
         return iOS26Applist
     }
 }

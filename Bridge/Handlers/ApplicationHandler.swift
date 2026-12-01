@@ -10,6 +10,17 @@ import UIKit
 import Combine
 import PartyUI
 
+/// Opens an app via LSApplicationWorkspace and reports failure (useful on new iOS versions
+/// where the private API may be restricted or the bundle ID guess is wrong).
+@discardableResult
+func openViaWorkspace(_ bundleID: String) -> Bool {
+    let ok = LSApplicationWorkspace.default().openApplication(withBundleID: bundleID)
+    if !ok {
+        Alertinator.shared.alert(title: "Couldn't open app", body: "iOS \(UIDevice.current.systemVersion) refused to open \(bundleID). The app may not exist on this iOS version, the bundle ID may differ, or the API may be restricted.")
+    }
+    return ok
+}
+
 func handleApplication(handleType: String, application: String) {
     @Environment(\.openURL) var openURL
     @AppStorage("openWithShortcuts") var openWithShortcuts: Bool = false
@@ -23,12 +34,12 @@ func handleApplication(handleType: String, application: String) {
             // i don't like this either, but eh oh well it works
             let bundleID = "com.apple.\(displayAppName(item: application))"
             if !isBridgeSupported() && isApplicationInMainPartition(item: application) {
-                LSApplicationWorkspace.default().openApplication(withBundleID: bundleID)
+                openViaWorkspace(bundleID)
             } else {
                 if openWithShortcuts {
                     openURL(URL(string: "shortcuts://run-shortcut?name=Bridge&input=Open*\(application)")!)
                 } else {
-                    LSApplicationWorkspace.default().openApplication(withBundleID: bundleID)
+                    openViaWorkspace(bundleID)
                 }
             }
         }
@@ -36,7 +47,7 @@ func handleApplication(handleType: String, application: String) {
         openURL(URL(string: "shortcuts://run-shortcut?name=Bridge&input=Export*\(application)")!)
     } else if handleType == "openCustomApp" {
         let bundleID = application
-        LSApplicationWorkspace.default().openApplication(withBundleID: bundleID)
+        openViaWorkspace(bundleID)
     } else {
         Alertinator.shared.alert(title: "That was NOT supposed to happen.", body: "If you're seeing this, I probably screwed up something.")
     }
