@@ -9,7 +9,7 @@
 
 ### Installation & Usage
 - This tool is in the form of an unsigned .iPA, and you'll need a sideloading method to install it. Most common ones, including LiveContainer, should work.
-- If you'd like to extract bundles and read apps on-device, download the [shortcut helper.](https://jailbreak.party/bridge-helper)
+- If you'd like to extract bundles and read apps on-device, download the [shortcut helper.](https://www.icloud.com/shortcuts/298c31a477984e5c95ddebbb78f744cd)
 - Please note that using this helper does not work for any apps inside of `/Applications` in iOS 26.1+.
 
 ### Supported Apps
