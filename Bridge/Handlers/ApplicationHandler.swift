@@ -1,7 +1,7 @@
 //
 //  ApplicationHandler.swift
 //  Bridge
-//
+//  test ios 27+ 
 //  Created by Main on 10/24/25.
 //
 
