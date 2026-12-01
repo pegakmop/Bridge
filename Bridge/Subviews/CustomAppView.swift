@@ -28,7 +28,7 @@ struct CustomAppView: View {
                                 .autocapitalization(.none)
                             Button(action: {
                                 Haptic.shared.play(.soft)
-                                appBundleID = UIPasteboard.general.string ?? ""
+                                appBundleID = (UIPasteboard.general.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
                             }) {
                                 Image(systemName: "doc.on.doc")
                                     .frame(width: 18)
@@ -38,10 +38,14 @@ struct CustomAppView: View {
                         }
                         Button(action: {
                             Haptic.shared.play(.soft)
-                            if customAppList.values.contains(appBundleID) {
+                            let cleanBundleID = appBundleID.trimmingCharacters(in: .whitespacesAndNewlines)
+                            let cleanLabel = appLabel.trimmingCharacters(in: .whitespacesAndNewlines)
+                            if cleanBundleID.isEmpty {
+                                Alertinator.shared.alert(title: "Empty Bundle ID", body: "Please enter a Bundle ID.")
+                            } else if customAppList.values.contains(cleanBundleID) {
                                 Alertinator.shared.alert(title: "That Bundle ID has already been added!", body: "Please try a different Bundle ID.")
                             } else {
-                                customAppList[appLabel] = appBundleID
+                                customAppList[cleanLabel] = cleanBundleID
                                 appBundleID = ""
                                 appLabel = ""
                                 dismiss()
